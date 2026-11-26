@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -13,12 +14,18 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install Capacitor
         run: |
@@ -33,11 +40,7 @@ jobs:
 
       - name: Add Android platform
         run: npx cap add android
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
+
       - name: Build APK
         run: |
           cd android
