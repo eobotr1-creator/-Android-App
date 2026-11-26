@@ -3,156 +3,207 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Casino Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON CASINO</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(circle, #34204d, #10091c);
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 20px 12px;
-}
-h1 { color: #ffd700; }
-.game {
-  max-width: 420px;
-  margin: 35px auto;
-  padding: 25px 15px;
-  background: #24132f;
-  border: 2px solid #d6a52a;
-  border-radius: 20px;
-  box-shadow: 0 0 25px #a76bff;
-}
-.balance {
-  font-size: 23px;
-  color: #ffd700;
-  margin: 20px;
-}
-.slots {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 25px 0;
-}
-.reel {
-  width: 85px;
-  height: 90px;
-  background: white;
-  color: #222;
-  border: 4px solid #d6a52a;
-  border-radius: 12px;
-  font-size: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-button {
-  background: linear-gradient(#ffd700, #e58b00);
-  border: none;
-  border-radius: 12px;
-  padding: 16px 35px;
-  font-size: 21px;
-  font-weight: bold;
-  cursor: pointer;
-  color: #24132f;
-}
-button:disabled { opacity: .5; }
-.message {
-  min-height: 55px;
-  font-size: 20px;
-  margin-top: 20px;
-  color: #ffd700;
-}
-.bet { margin: 20px; font-size: 18px; }
-.small { color: #ccc; font-size: 13px; }
+*{box-sizing:border-box}
+body{margin:0;background:#080817;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#10102a;border-bottom:2px solid #00eaff}
+.logo{font-size:30px;font-weight:bold;color:#00eaff;text-shadow:0 0 15px #00eaff}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:15px}
+button{background:#151536;color:white;border:1px solid #00dfff;border-radius:9px;padding:12px;cursor:pointer}
+button:hover{background:#073d55;box-shadow:0 0 12px #00eaff}
+main{padding:15px;max-width:1000px;margin:auto}
+h2{color:#00eaff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.game{background:#15152f;border:1px solid #713cff;border-radius:12px;padding:18px;text-align:center;box-shadow:0 0 12px #4624a5}
+.game .symbol{font-size:42px}
+.game h3{font-size:15px}
+input{background:#101025;color:white;border:1px solid #00eaff;padding:11px;border-radius:7px;width:100%;margin:7px 0}
+.panel{background:#14142c;border:1px solid #00eaff;border-radius:12px;padding:17px;margin-top:15px}
+#admin{display:none}
+#message{color:#00ffb3}
+.small{color:#aaa;font-size:12px}
 </style>
 </head>
 <body>
-<h1>🎰 CASINO DEMO</h1>
-<div class="game">
-  <div class="balance">
-    Баланс: <span id="balance">1000</span> кредитов
-  </div>
-  <div class="bet">Ставка: 10 кредитов</div>
-  <div class="slots">
-    <div class="reel" id="r1">🍒</div>
-    <div class="reel" id="r2">🍋</div>
-    <div class="reel" id="r3">🍇</div>
-  </div>
-  <button id="spin" onclick="spin()">ВРАЩАТЬ</button>
-  <div class="message" id="message">
-    Удачи! Нажми кнопку.
-  </div>
-  <p class="small">
-    Демонстрационная игра. Только виртуальные кредиты.
-  </p>
+<header>
+<div class="logo">NEON CASINO</div>
+<p>THE WORLD OF NEON GAMES</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Главная</button>
+<button onclick="show('netent')">NetEnt</button>
+<button onclick="show('endorphina')">Endorphina</button>
+<button onclick="show('pragmatic')">Pragmatic Play</button>
+<button onclick="show('admin')">Администратор</button>
+</nav>
+
+<main>
+<section id="home">
+<h2>Добро пожаловать!</h2>
+<div class="panel">
+<h3>NEON GAMING EXPERIENCE</h3>
+<p>Современный игровой зал в неоновом стиле.</p>
+<p>Демо-баланс: <b id="balance">10000</b> кредитов</p>
 </div>
+<h2>Популярные игры</h2>
+<div class="grid" id="popular"></div>
+</section>
+
+<section id="netent" style="display:none">
+<h2>NETENT</h2><div class="grid" id="list-netent"></div>
+</section>
+<section id="endorphina" style="display:none">
+<h2>ENDORPHINA</h2><div class="grid" id="list-endorphina"></div>
+</section>
+<section id="pragmatic" style="display:none">
+<h2>PRAGMATIC PLAY</h2><div class="grid" id="list-pragmatic"></div>
+</section>
+
+<section id="admin" >
+<h2>Панель администратора</h2>
+<div class="panel">
+<h3>Вход администратора</h3>
+<input id="pin" type="password" placeholder="Пароль администратора">
+<button onclick="login()">Войти</button>
+<p id="message"></p>
+</div>
+<div id="settings" style="display:none">
+<div class="panel">
+<h3>Настройки RTP</h3>
+<p class="small">Демо-параметры вероятности возврата. Изменения сохраняются на этом устройстве.</p>
+<div id="rtp-settings"></div>
+<button onclick="saveSettings()">Сохранить настройки</button>
+</div>
+<div class="panel">
+<h3>Баланс демо-кредитов</h3>
+<input id="newbalance" type="number" placeholder="Новый баланс">
+<button onclick="changeBalance()">Изменить баланс</button>
+</div>
+<div class="panel">
+<h3>Информация</h3>
+<p>Все игры работают в демонстрационном режиме.</p>
+</div>
+</div>
+</section>
+
+<div class="panel" id="gameplay" style="display:none">
+<h2 id="game-title">Игра</h2>
+<div style="font-size:65px;text-align:center" id="reels">🎰</div>
+<p id="game-info"></p>
+<button onclick="play()">ИГРАТЬ (100 кредитов)</button>
+<button onclick="closeGame()">Назад</button>
+</div>
+</main>
+
 <script>
-let balance = 1000;
-const bet = 10;
-const symbols = ["🍒", "🍋", "🍇", "💎", "7️⃣"];
+const games=[
+{name:"Star Quest",provider:"netent",icon:"🌌",rtp:96.2},
+{name:"Neon Fruits",provider:"netent",icon:"🍒",rtp:96},
+{name:"Mystery Night",provider:"netent",icon:"🌙",rtp:96.5},
+{name:"Lucky Dice",provider:"endorphina",icon:"🎲",rtp:96},
+{name:"Wild Safari",provider:"endorphina",icon:"🦁",rtp:96.1},
+{name:"Golden Crown",provider:"endorphina",icon:"👑",rtp:96.3},
+{name:"Cosmic Stars",provider:"pragmatic",icon:"⭐",rtp:96.2},
+{name:"Fire Dragon",provider:"pragmatic",icon:"🐉",rtp:96},
+{name:"Diamond Rush",provider:"pragmatic",icon:"💎",rtp:96.5}
+];
 
-function spin() {
-  if (balance < bet) {
-    document.getElementById("message").textContent =
-      "Недостаточно кредитов!";
-    return;
-  }
+let balance=10000;
+let current=null;
 
-  balance -= bet;
-  document.getElementById("balance").textContent = balance;
-
-  const reels = [
-    document.getElementById("r1"),
-    document.getElementById("r2"),
-    document.getElementById("r3")
-  ];
-
-  const button = document.getElementById("spin");
-  button.disabled = true;
-  let count = 0;
-
-  const timer = setInterval(() => {
-    reels.forEach(reel => {
-      reel.textContent =
-        symbols[Math.floor(Math.random() * symbols.length)];
-    });
-
-    count++;
-    if (count >= 12) {
-      clearInterval(timer);
-      finishSpin();
-    }
-  }, 100);
-
-  function finishSpin() {
-    const result = reels.map(reel => reel.textContent);
-    let win = 0;
-
-    if (result[0] === result[1] &&
-        result[1] === result[2]) {
-      win = 100;
-    } else if (
-      result[0] === result[1] ||
-      result[1] === result[2] ||
-      result[0] === result[2]
-    ) {
-      win = 20;
-    }
-
-    balance += win;
-    document.getElementById("balance").textContent = balance;
-
-    document.getElementById("message").textContent =
-      win > 0 ? "🎉 ВЫИГРЫШ +" + win + " кредитов!" :
-      "Попробуй ещё раз!";
-
-    button.disabled = false;
-  }
+function show(id){
+document.querySelectorAll("main>section").forEach(x=>x.style.display="none");
+document.getElementById("gameplay").style.display="none";
+document.getElementById(id).style.display="block";
 }
+
+function card(g){
+return `<div class="game">
+<div class="symbol">${g.icon}</div>
+<h3>${g.name}</h3>
+<p>${g.provider.toUpperCase()}</p>
+<button onclick="openGame('${g.name}')">Открыть</button>
+</div>`;
+}
+
+function render(){
+document.getElementById("popular").innerHTML=games.slice(0,6).map(card).join("");
+["netent","endorphina","pragmatic"].forEach(p=>{
+document.getElementById("list-"+p).innerHTML=
+games.filter(g=>g.provider===p).map(card).join("");
+});
+}
+
+function openGame(name){
+current=games.find(g=>g.name===name);
+document.querySelectorAll("main>section").forEach(x=>x.style.display="none");
+document.getElementById("gameplay").style.display="block";
+document.getElementById("game-title").textContent=current.name;
+document.getElementById("game-info").textContent="Демо RTP: "+current.rtp+"%";
+}
+
+function play(){
+if(balance<100){alert("Недостаточно кредитов");return;}
+balance-=100;
+document.getElementById("balance").textContent=balance;
+let symbols=["🍒","💎","⭐","7️⃣","🍋"];
+let result=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
+document.getElementById("reels").textContent=result.join(" ");
+if(result[0]===result[1]&&result[1]===result[2]){
+balance+=500;
+alert("Демо-выигрыш 500 кредитов!");
+}
+document.getElementById("balance").textContent=balance;
+}
+
+function closeGame(){
+document.getElementById("gameplay").style.display="none";
+show("home");
+}
+
+function login(){
+if(document.getElementById("pin").value==="1234"){
+document.getElementById("settings").style.display="block";
+document.getElementById("message").textContent="Доступ разрешён";
+renderSettings();
+}else{
+document.getElementById("message").textContent="Неверный пароль";
+}
+}
+
+function renderSettings(){
+document.getElementById("rtp-settings").innerHTML=games.map((g,i)=>
+`<label>${g.name} (${g.provider})</label>
+<input type="number" min="1" max="99.99" step="0.01" id="rtp${i}" value="${g.rtp}">`
+).join("");
+}
+
+function saveSettings(){
+games.forEach((g,i)=>{
+let v=Number(document.getElementById("rtp"+i).value);
+if(v>=1&&v<=99.99)g.rtp=v;
+});
+localStorage.setItem("neonRTP",JSON.stringify(games.map(g=>g.rtp)));
+alert("Настройки сохранены");
+}
+
+function changeBalance(){
+let v=Number(document.getElementById("newbalance").value);
+if(v>=0&&Number.isFinite(v)){
+balance=v;
+document.getElementById("balance").textContent=balance;
+alert("Баланс изменён");
+}
+}
+
+let saved=JSON.parse(localStorage.getItem("neonRTP")||"null");
+if(saved&&saved.length===games.length){
+games.forEach((g,i)=>g.rtp=saved[i]);
+}
+render();
 </script>
 </body>
 </html>
