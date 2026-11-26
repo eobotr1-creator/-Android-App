@@ -1,0 +1,116 @@
+<!DOCTYPE html>  <html lang="ru">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Casino Demo</title>  
+<style>  
+*{box-sizing:border-box}  
+body{  
+ margin:0;  
+ background:linear-gradient(160deg,#100b24,#251044,#080817);  
+ color:white;font-family:Arial,sans-serif;  
+ text-align:center;padding:15px;  
+}  
+h1{color:#ffd447;text-shadow:0 0 15px #ff9900}  
+.balance{  
+ background:#19152c;border:2px solid #d5a52c;  
+ border-radius:15px;padding:15px;font-size:23px;  
+ margin:15px auto;max-width:400px;  
+}  
+.machine{  
+ background:#211a35;border:3px solid #e3b32f;  
+ border-radius:20px;padding:15px;  
+ max-width:400px;margin:auto;  
+}  
+.slots{  
+ display:flex;justify-content:center;gap:10px;  
+ margin:20px 0;  
+}  
+.slot{  
+ background:white;color:#171020;  
+ border-radius:12px;width:85px;height:85px;  
+ font-size:48px;display:flex;  
+ align-items:center;justify-content:center;  
+}  
+button{  
+ border:0;border-radius:12px;padding:15px 25px;  
+ font-size:19px;font-weight:bold;  
+ background:linear-gradient(#ffe66b,#e89b16);  
+ color:#241000;margin:8px;  
+}  
+button:active{transform:scale(.96)}  
+button:disabled{opacity:.5}  
+.info{margin:15px;color:#ffd447;min-height:25px}  
+.small{font-size:13px;color:#aaa;margin-top:25px}  
+</style>  
+</head>  
+<body>  <h1>🎰 GOLD CASINO 🎰</h1>  
+<p>ДЕМО-ИГРА</p>  <div class="balance">  
+ 💰 Баланс: <span id="balance">1000</span>  
+</div>  <div class="machine">  
+ <h2>LUCKY SLOTS</h2>  
+ <div class="slots">  
+  <div class="slot" id="s1">🍒</div>  
+  <div class="slot" id="s2">🍋</div>  
+  <div class="slot" id="s3">💎</div>  
+ </div>  
+ <button onclick="spin()" id="spin">КРУТИТЬ — 50</button>  
+ <div class="info" id="message">Удачи! Испытай свою удачу!</div>  
+</div>  <button onclick="bonus()">🎁 БОНУС +100</button>
+
+<div class="small">  
+Это демонстрационная игра. Все кредиты виртуальные.  
+Реальные деньги и ставки не используются.  
+</div>  <script>  
+let balance=1000;  
+let symbols=["🍒","🍋","🍊","🔔","💎","7️⃣"];  
+  
+function update(){  
+ document.getElementById("balance").textContent=balance;  
+}  
+  
+function spin(){  
+ if(balance<50){  
+  document.getElementById("message").textContent="Недостаточно кредитов!";  
+  return;  
+ }  
+ balance-=50;  
+ update();  
+  
+ let button=document.getElementById("spin");  
+ button.disabled=true;  
+ let count=0;  
+  
+ let timer=setInterval(()=>{  
+  document.getElementById("s1").textContent=symbols[Math.floor(Math.random()*symbols.length)];  
+  document.getElementById("s2").textContent=symbols[Math.floor(Math.random()*symbols.length)];  
+  document.getElementById("s3").textContent=symbols[Math.floor(Math.random()*symbols.length)];  
+  count++;  
+  
+  if(count>=15){  
+   clearInterval(timer);  
+   let a=document.getElementById("s1").textContent;  
+   let b=document.getElementById("s2").textContent;  
+   let c=document.getElementById("s3").textContent;  
+   let win=0;  
+  
+   if(a===b&&b===c) win=500;  
+   else if(a===b||b===c||a===c) win=100;  
+  
+   balance+=win;  
+   update();  
+  
+   document.getElementById("message").textContent=  
+    win>0?"🎉 ВЫИГРЫШ! +"+win:"Попробуй ещё раз!";  
+   button.disabled=false;  
+  }  
+ },100);  
+}  
+  
+function bonus(){  
+ balance+=100;  
+ update();  
+ document.getElementById("message").textContent="🎁 Бонус +100 кредитов!";  
+}  
+</script>  </body>  
+</html>  
