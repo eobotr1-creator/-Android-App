@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casino Demo</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle, #34204d, #10091c);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px 12px;
+}
+h1 { color: #ffd700; }
+.game {
+  max-width: 420px;
+  margin: 35px auto;
+  padding: 25px 15px;
+  background: #24132f;
+  border: 2px solid #d6a52a;
+  border-radius: 20px;
+  box-shadow: 0 0 25px #a76bff;
+}
+.balance {
+  font-size: 23px;
+  color: #ffd700;
+  margin: 20px;
+}
+.slots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 25px 0;
+}
+.reel {
+  width: 85px;
+  height: 90px;
+  background: white;
+  color: #222;
+  border: 4px solid #d6a52a;
+  border-radius: 12px;
+  font-size: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+button {
+  background: linear-gradient(#ffd700, #e58b00);
+  border: none;
+  border-radius: 12px;
+  padding: 16px 35px;
+  font-size: 21px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #24132f;
+}
+button:disabled { opacity: .5; }
+.message {
+  min-height: 55px;
+  font-size: 20px;
+  margin-top: 20px;
+  color: #ffd700;
+}
+.bet { margin: 20px; font-size: 18px; }
+.small { color: #ccc; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>🎰 CASINO DEMO</h1>
+<div class="game">
+  <div class="balance">
+    Баланс: <span id="balance">1000</span> кредитов
+  </div>
+  <div class="bet">Ставка: 10 кредитов</div>
+  <div class="slots">
+    <div class="reel" id="r1">🍒</div>
+    <div class="reel" id="r2">🍋</div>
+    <div class="reel" id="r3">🍇</div>
+  </div>
+  <button id="spin" onclick="spin()">ВРАЩАТЬ</button>
+  <div class="message" id="message">
+    Удачи! Нажми кнопку.
+  </div>
+  <p class="small">
+    Демонстрационная игра. Только виртуальные кредиты.
+  </p>
+</div>
+<script>
+let balance = 1000;
+const bet = 10;
+const symbols = ["🍒", "🍋", "🍇", "💎", "7️⃣"];
+
+function spin() {
+  if (balance < bet) {
+    document.getElementById("message").textContent =
+      "Недостаточно кредитов!";
+    return;
+  }
+
+  balance -= bet;
+  document.getElementById("balance").textContent = balance;
+
+  const reels = [
+    document.getElementById("r1"),
+    document.getElementById("r2"),
+    document.getElementById("r3")
+  ];
+
+  const button = document.getElementById("spin");
+  button.disabled = true;
+  let count = 0;
+
+  const timer = setInterval(() => {
+    reels.forEach(reel => {
+      reel.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+    });
+
+    count++;
+    if (count >= 12) {
+      clearInterval(timer);
+      finishSpin();
+    }
+  }, 100);
+
+  function finishSpin() {
+    const result = reels.map(reel => reel.textContent);
+    let win = 0;
+
+    if (result[0] === result[1] &&
+        result[1] === result[2]) {
+      win = 100;
+    } else if (
+      result[0] === result[1] ||
+      result[1] === result[2] ||
+      result[0] === result[2]
+    ) {
+      win = 20;
+    }
+
+    balance += win;
+    document.getElementById("balance").textContent = balance;
+
+    document.getElementById("message").textContent =
+      win > 0 ? "🎉 ВЫИГРЫШ +" + win + " кредитов!" :
+      "Попробуй ещё раз!";
+
+    button.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
