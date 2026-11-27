@@ -1,209 +1,85 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEON CASINO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090816">
+<title>NEON CASINO 2.1 — Demo Arcade</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080817;color:white;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;background:#10102a;border-bottom:2px solid #00eaff}
-.logo{font-size:30px;font-weight:bold;color:#00eaff;text-shadow:0 0 15px #00eaff}
-nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:15px}
-button{background:#151536;color:white;border:1px solid #00dfff;border-radius:9px;padding:12px;cursor:pointer}
-button:hover{background:#073d55;box-shadow:0 0 12px #00eaff}
-main{padding:15px;max-width:1000px;margin:auto}
-h2{color:#00eaff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.game{background:#15152f;border:1px solid #713cff;border-radius:12px;padding:18px;text-align:center;box-shadow:0 0 12px #4624a5}
-.game .symbol{font-size:42px}
-.game h3{font-size:15px}
-input{background:#101025;color:white;border:1px solid #00eaff;padding:11px;border-radius:7px;width:100%;margin:7px 0}
-.panel{background:#14142c;border:1px solid #00eaff;border-radius:12px;padding:17px;margin-top:15px}
-#admin{display:none}
-#message{color:#00ffb3}
-.small{color:#aaa;font-size:12px}
+:root{--bg:#090816;--panel:#17132d;--panel2:#211a3d;--purple:#9b5cff;--cyan:#27e7ff;--pink:#ff4fc8;--gold:#ffd66b;--muted:#aaa4c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#29205a 0,transparent 38%),radial-gradient(ellipse at 90% 18%,#351342 0,transparent 32%),var(--bg);color:#fff;font-family:Arial,system-ui,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-width:1050px;margin:auto;padding:14px 14px 96px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px;font-size:19px}.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 0 25px #a24dff88;font-size:23px}.brand small{display:block;color:var(--cyan);font-size:9px;letter-spacing:3px;margin-top:3px}
+.balance{background:#17142b;border:1px solid #51427d;border-radius:13px;padding:8px 12px;text-align:right}.balance small{display:block;color:var(--muted);font-size:9px}.balance strong{color:var(--gold);font-size:17px}
+.hero{border:1px solid #6e42a8;border-radius:22px;padding:23px;background:linear-gradient(115deg,#291753,#171332 55%,#25113a);box-shadow:0 12px 45px #0007;margin-bottom:18px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.05;margin:10px 0}.gradient{background:linear-gradient(90deg,#fff,var(--cyan),#d99cff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#c7c0df;font-size:13px;line-height:1.5;max-width:570px}
+.primary{background:linear-gradient(90deg,#8c4dff,#e34acb);padding:11px 17px;border-radius:11px;font-weight:900;box-shadow:0 0 20px #b34cff55}.secondary{background:#282344;border:1px solid #55477d;padding:10px 13px;border-radius:10px;font-weight:700}.section-head{display:flex;justify-content:space-between;align-items:center;margin:21px 2px 11px;gap:10px}.section-head h2{font-size:18px;margin:0}.section-head span{font-size:10px;color:var(--muted)}
+.providers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:17px}.provider{padding:12px 6px;border-radius:13px;background:linear-gradient(145deg,#1e1938,#121024);border:1px solid #3d315e;text-align:center;font-weight:850;font-size:12px}.provider small{display:block;color:var(--muted);font-size:9px;font-weight:400;margin-top:4px}.provider.active{border-color:var(--cyan);box-shadow:0 0 17px #27e7ff33}
+.tools{display:flex;gap:8px;margin-bottom:12px}.search{flex:1;min-width:0;background:#17142b;border:1px solid #3e345f;border-radius:11px;color:#fff;padding:11px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.game{overflow:hidden;border:1px solid #3e315f;border-radius:16px;background:linear-gradient(160deg,#201a3c,#121021);box-shadow:0 8px 22px #0004}.art{height:125px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:49px;background:radial-gradient(circle at 50% 45%,var(--glow),transparent 55%),linear-gradient(135deg,#211643,#101020)}.art:before,.art:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:145px;height:145px}.art:after{width:105px;height:105px}.emoji{z-index:1;filter:drop-shadow(0 0 13px var(--glow))}.tag{position:absolute;left:8px;top:8px;font-size:8px;background:#090816bb;border:1px solid #ffffff2c;border-radius:20px;padding:4px 7px}.fav{position:absolute;right:7px;top:7px;background:#090816bb;border-radius:50%;width:28px;height:28px;font-size:16px}.game-info{padding:11px}.game-info h3{margin:0 0 4px;font-size:13px}.game-info p{margin:0 0 10px;color:var(--muted);font-size:10px}.play{width:100%;padding:9px;border-radius:9px;background:linear-gradient(90deg,#7545dc,#bd48ca);font-weight:900;font-size:10px}
+.bottom{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0c0a1bea;backdrop-filter:blur(16px);border-top:1px solid #35294f;display:flex;justify-content:center;gap:clamp(15px,6vw,60px);padding:9px 10px calc(9px + env(safe-area-inset-bottom))}.nav{background:none;color:#9189ad;font-size:10px;display:grid;gap:3px;justify-items:center;min-width:45px}.nav b{font-size:19px}.nav.active{color:var(--cyan)}
+.panel{background:#17142b;border:1px solid #40345f;border-radius:16px;padding:16px;margin:13px 0}.panel h3{margin:0 0 7px}.panel p{color:var(--muted);font-size:12px;line-height:1.5}.rowline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #332b4d;font-size:13px}.rowline:last-child{border:0}.hidden{display:none!important}
+.modal{position:fixed;inset:0;z-index:10;background:#05040bee;display:none;align-items:center;justify-content:center;padding:12px;overflow:auto}.modal.show{display:flex}.dialog{width:min(520px,100%);background:linear-gradient(145deg,#211944,#100e20);border:1px solid #8b5bca;border-radius:20px;padding:17px;box-shadow:0 0 50px #9b5cff55;text-align:center;max-height:94vh;overflow:auto}.dialog h2{margin:5px 0}.machine{margin:13px auto;background:linear-gradient(145deg,#43206e,#160e2d);border:2px solid #bd75ff;border-radius:18px;padding:12px;box-shadow:inset 0 0 25px #9b5cff55,0 0 25px #9b5cff33}.machine-title{font-size:10px;letter-spacing:3px;color:var(--gold);margin-bottom:9px}.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#090816;border:1px solid #74539b;border-radius:11px;padding:6px}.reel{height:61px;display:grid;place-items:center;font-size:clamp(22px,7vw,34px);background:linear-gradient(#251b3d,#100d1d);border:1px solid #44345f;border-radius:7px;text-shadow:0 0 12px #fff8}.reel.spinning{animation:pulse .12s infinite alternate}@keyframes pulse{to{transform:translateY(3px);filter:brightness(1.5)}}.payline{font-size:10px;color:#d8c9f7;margin-top:8px}.machine-controls{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}.bet{background:#100d20;border:1px solid #554477;border-radius:9px;padding:8px 10px;color:white;width:78px;text-align:center}.result{color:var(--gold);font-weight:800;min-height:23px;margin:10px 0}.paytable{font-size:10px;color:#c9bedf;line-height:1.6}.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:12px}
+input[type=range]{width:100%;accent-color:#b35cff}.toast{position:fixed;z-index:20;bottom:78px;left:50%;transform:translateX(-50%);background:#252044;border:1px solid #7b5bc2;padding:10px 14px;border-radius:11px;display:none;font-size:12px;box-shadow:0 8px 30px #0008}.toast.show{display:block}
+@media(max-width:650px){.games{grid-template-columns:repeat(2,1fr)}.providers{grid-template-columns:repeat(2,1fr)}.hero{padding:19px}.art{height:110px}.reel{height:54px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">NEON CASINO</div>
-<p>THE WORLD OF NEON GAMES</p>
-</header>
-
-<nav>
-<button onclick="show('home')">Главная</button>
-<button onclick="show('netent')">NetEnt</button>
-<button onclick="show('endorphina')">Endorphina</button>
-<button onclick="show('pragmatic')">Pragmatic Play</button>
-<button onclick="show('admin')">Администратор</button>
-</nav>
-
-<main>
-<section id="home">
-<h2>Добро пожаловать!</h2>
-<div class="panel">
-<h3>NEON GAMING EXPERIENCE</h3>
-<p>Современный игровой зал в неоновом стиле.</p>
-<p>Демо-баланс: <b id="balance">10000</b> кредитов</p>
+<div class="app">
+<header><div class="brand"><div class="logo">✦</div><div>NEON CASINO<small>ARCADE • VERSION 2.1</small></div></div><div class="balance"><small>ДЕМО-БАЛАНС</small><strong>🪙 <span id="balance">10000</span></strong></div></header>
+<main id="home">
+<section class="hero"><div class="eyebrow">WELCOME TO THE NEON ZONE</div><h1>ИГРАЙ <span class="gradient">ЯРЧЕ</span><br>ВЫБИРАЙ СВОЮ ИГРУ</h1><p>Неоновая аркада с оригинальными демоиграми, виртуальными монетами и отдельными игровыми экранами. Без депозитов и денежных ставок.</p><button class="primary" onclick="document.getElementById('gameSection').scrollIntoView({behavior:'smooth'})">✦ ОТКРЫТЬ ИГРЫ</button></section>
+<div class="section-head"><h2>Игровые коллекции</h2><span>ДЕМО-АРКАДА</span></div>
+<div class="providers">
+<button class="provider active" onclick="setProvider('Все',this)">✦ Все игры<small>Полная коллекция</small></button>
+<button class="provider" onclick="setProvider('NetEnt',this)">💎 NetEnt<small>Neon-inspired</small></button>
+<button class="provider" onclick="setProvider('Endorphina',this)">🌌 Endorphina<small>Cosmic zone</small></button>
+<button class="provider" onclick="setProvider('Pragmatic Play',this)">⚡ Pragmatic<small>Play zone</small></button>
 </div>
-<h2>Популярные игры</h2>
-<div class="grid" id="popular"></div>
-</section>
-
-<section id="netent" style="display:none">
-<h2>NETENT</h2><div class="grid" id="list-netent"></div>
-</section>
-<section id="endorphina" style="display:none">
-<h2>ENDORPHINA</h2><div class="grid" id="list-endorphina"></div>
-</section>
-<section id="pragmatic" style="display:none">
-<h2>PRAGMATIC PLAY</h2><div class="grid" id="list-pragmatic"></div>
-</section>
-
-<section id="admin" >
-<h2>Панель администратора</h2>
-<div class="panel">
-<h3>Вход администратора</h3>
-<input id="pin" type="password" placeholder="Пароль администратора">
-<button onclick="login()">Войти</button>
-<p id="message"></p>
-</div>
-<div id="settings" style="display:none">
-<div class="panel">
-<h3>Настройки RTP</h3>
-<p class="small">Демо-параметры вероятности возврата. Изменения сохраняются на этом устройстве.</p>
-<div id="rtp-settings"></div>
-<button onclick="saveSettings()">Сохранить настройки</button>
-</div>
-<div class="panel">
-<h3>Баланс демо-кредитов</h3>
-<input id="newbalance" type="number" placeholder="Новый баланс">
-<button onclick="changeBalance()">Изменить баланс</button>
-</div>
-<div class="panel">
-<h3>Информация</h3>
-<p>Все игры работают в демонстрационном режиме.</p>
-</div>
-</div>
-</section>
-
-<div class="panel" id="gameplay" style="display:none">
-<h2 id="game-title">Игра</h2>
-<div style="font-size:65px;text-align:center" id="reels">🎰</div>
-<p id="game-info"></p>
-<button onclick="play()">ИГРАТЬ (100 кредитов)</button>
-<button onclick="closeGame()">Назад</button>
-</div>
+<div class="section-head" id="gameSection"><h2>Демоигры</h2><span id="filterLabel">ВСЕ КОЛЛЕКЦИИ</span></div>
+<div class="tools"><input class="search" id="search" placeholder="⌕ Поиск игры..." oninput="renderGames()"><button class="secondary" onclick="showFavorites()">♥</button></div>
+<div class="games" id="games"></div>
 </main>
-
+<section id="bonus" class="hidden"><div class="section-head"><h2>Бонусный центр</h2><span>ВИРТУАЛЬНЫЕ НАГРАДЫ</span></div><div class="panel"><div style="font-size:42px">🎁</div><h3>Ежедневный подарок</h3><p>Получай виртуальные монеты один раз в день. Это только демобаланс.</p><button class="primary" id="bonusBtn" onclick="claimBonus()">ЗАБРАТЬ +250 🪙</button></div></section>
+<section id="favoritesPage" class="hidden"><div class="section-head"><h2>Избранное ♥</h2></div><div class="games" id="favorites"></div></section>
+<section id="settings" class="hidden"><div class="section-head"><h2>Настройки</h2><span>APP CONTROL</span></div><div class="panel"><h3>Профиль игрока</h3><div class="rowline"><span>Виртуальный баланс</span><b id="settingsBalance">10000 🪙</b></div><div class="rowline"><span>Звуковые эффекты</span><button class="secondary" id="soundBtn" onclick="toggleSound()">Включены</button></div><div class="rowline"><span>Сброс демобаланса</span><button class="secondary" onclick="resetBalance()">Сбросить</button></div></div><div class="panel"><h3>Администратор</h3><p>Вход в локальную демонстрационную панель настроек. PIN по умолчанию: 1234.</p><input id="adminPin" class="search" inputmode="numeric" placeholder="PIN администратора" type="password"><button class="primary" style="margin-top:9px" onclick="adminLogin()">ВОЙТИ</button><div id="adminPanel" class="hidden"><div class="rowline"><span>Демо-параметр RTP: <b id="rtpLabel">96</b>%</span></div><input id="rtp" type="range" min="50" max="98" value="96" oninput="document.getElementById('rtpLabel').textContent=this.value"><p>Настройка влияет только на локальную симуляцию вероятностей в демоигре. Это не настройка реального игрового сервиса и не гарантия результата.</p><button class="secondary" onclick="saveRtp()">СОХРАНИТЬ RTP</button><button class="secondary" onclick="adminLogout()">ВЫЙТИ ИЗ ПАНЕЛИ</button></div></div><div class="panel"><h3>О приложении</h3><p>NEON CASINO 2.1 — самостоятельная демонстрационная аркада. Названия коллекций указаны как тематические ориентиры; игры не являются официальными продуктами NetEnt, Endorphina или Pragmatic Play. Используются только виртуальные монеты.</p></div></section>
+</div>
+<nav class="bottom"><button class="nav active" onclick="page('home',this)"><b>⌂</b>Главная</button><button class="nav" onclick="page('bonus',this)"><b>🎁</b>Бонусы</button><button class="nav" onclick="page('favoritesPage',this)"><b>♥</b>Избранное</button><button class="nav" onclick="page('settings',this)"><b>⚙</b>Настройки</button></nav>
+<div class="modal" id="modal" onclick="if(event.target===this)closeGame()"><div class="dialog"><div class="eyebrow" id="modalProvider">NEON DEMO</div><h2 id="modalTitle">Neon Spin</h2><div class="machine"><div class="machine-title">✦ NEON REELS ✦</div><div class="reels" id="reels"><div class="reel">💎</div><div class="reel">⚡</div><div class="reel">🌟</div><div class="reel">🍒</div><div class="reel">🔔</div></div><div class="payline">ЛИНИЯ ВЫИГРЫША • 5 БАРАБАНОВ</div></div><div class="machine-controls"><label style="font-size:11px">Ставка <input class="bet" id="bet" type="number" min="1" max="500" value="10"></label><button class="primary" id="spinBtn" onclick="spin()">КРУТИТЬ</button><button class="secondary" onclick="closeGame()">ВЫХОД</button></div><div class="result" id="result">Удачи в демоигре!</div><div class="paytable">3 одинаковых символа: x2 ставки · 4 одинаковых: x5 · 5 одинаковых: x15<br>Пять звёзд: x25 · Комбинации проверяются по центральной линии.</div><div class="note">Только виртуальные монеты. Нет денежных ставок, депозитов или вывода средств.</div></div></div>
+<div class="toast" id="toast"></div>
 <script>
 const games=[
-{name:"Star Quest",provider:"netent",icon:"🌌",rtp:96.2},
-{name:"Neon Fruits",provider:"netent",icon:"🍒",rtp:96},
-{name:"Mystery Night",provider:"netent",icon:"🌙",rtp:96.5},
-{name:"Lucky Dice",provider:"endorphina",icon:"🎲",rtp:96},
-{name:"Wild Safari",provider:"endorphina",icon:"🦁",rtp:96.1},
-{name:"Golden Crown",provider:"endorphina",icon:"👑",rtp:96.3},
-{name:"Cosmic Stars",provider:"pragmatic",icon:"⭐",rtp:96.2},
-{name:"Fire Dragon",provider:"pragmatic",icon:"🐉",rtp:96},
-{name:"Diamond Rush",provider:"pragmatic",icon:"💎",rtp:96.5}
+{name:"Star Gems",provider:"NetEnt",emoji:"💎",glow:"#24dfff",desc:"Кристаллическая неоновая аркада",symbols:["💎","🔷","✨","🌟","💠"]},
+{name:"Cosmic Quest",provider:"NetEnt",emoji:"🚀",glow:"#a66aff",desc:"Космическая экспедиция",symbols:["🚀","🪐","🌙","⭐","☄️"]},
+{name:"Neon Fruits",provider:"NetEnt",emoji:"🍒",glow:"#ff4fc8",desc:"Яркая фруктовая классика",symbols:["🍒","🍋","🍇","🍉","🍊"]},
+{name:"Mystic Moon",provider:"Endorphina",emoji:"🌙",glow:"#a77aff",desc:"Тайны лунной ночи",symbols:["🌙","🔮","🦉","✨","⭐"]},
+{name:"Dragon Realm",provider:"Endorphina",emoji:"🐉",glow:"#ff984e",desc:"Мир огненных драконов",symbols:["🐉","🔥","👑","💎","🛡️"]},
+{name:"Lucky Clover",provider:"Endorphina",emoji:"🍀",glow:"#4bffad",desc:"Зелёная неоновая удача",symbols:["🍀","🌈","🪙","💚","🌟"]},
+{name:"Lucky Strike 3",provider:"Endorphina",emoji:"🎯",glow:"#ffcf69",desc:"Оригинальная демоигра в духе lucky arcade",symbols:["🎯","🎳","⭐","🍀","7️⃣"]},
+{name:"Thunder Reels",provider:"Pragmatic Play",emoji:"⚡",glow:"#ffe45c",desc:"Энергия молнии",symbols:["⚡","🌩️","🔔","7️⃣","💥"]},
+{name:"Candy Rush",provider:"Pragmatic Play",emoji:"🍬",glow:"#ff69ca",desc:"Сладкая неоновая аркада",symbols:["🍬","🍭","🍒","🍓","💖"]},
+{name:"Golden Stars",provider:"Pragmatic Play",emoji:"🌟",glow:"#ffcf69",desc:"Золотое звёздное сияние",symbols:["🌟","👑","💰","💎","🔔"]}
 ];
-
-let balance=10000;
-let current=null;
-
-function show(id){
-document.querySelectorAll("main>section").forEach(x=>x.style.display="none");
-document.getElementById("gameplay").style.display="none";
-document.getElementById(id).style.display="block";
-}
-
-function card(g){
-return `<div class="game">
-<div class="symbol">${g.icon}</div>
-<h3>${g.name}</h3>
-<p>${g.provider.toUpperCase()}</p>
-<button onclick="openGame('${g.name}')">Открыть</button>
-</div>`;
-}
-
-function render(){
-document.getElementById("popular").innerHTML=games.slice(0,6).map(card).join("");
-["netent","endorphina","pragmatic"].forEach(p=>{
-document.getElementById("list-"+p).innerHTML=
-games.filter(g=>g.provider===p).map(card).join("");
-});
-}
-
-function openGame(name){
-current=games.find(g=>g.name===name);
-document.querySelectorAll("main>section").forEach(x=>x.style.display="none");
-document.getElementById("gameplay").style.display="block";
-document.getElementById("game-title").textContent=current.name;
-document.getElementById("game-info").textContent="Демо RTP: "+current.rtp+"%";
-}
-
-function play(){
-if(balance<100){alert("Недостаточно кредитов");return;}
-balance-=100;
-document.getElementById("balance").textContent=balance;
-let symbols=["🍒","💎","⭐","7️⃣","🍋"];
-let result=Array.from({length:3},()=>symbols[Math.floor(Math.random()*symbols.length)]);
-document.getElementById("reels").textContent=result.join(" ");
-if(result[0]===result[1]&&result[1]===result[2]){
-balance+=500;
-alert("Демо-выигрыш 500 кредитов!");
-}
-document.getElementById("balance").textContent=balance;
-}
-
-function closeGame(){
-document.getElementById("gameplay").style.display="none";
-show("home");
-}
-
-function login(){
-if(document.getElementById("pin").value==="1234"){
-document.getElementById("settings").style.display="block";
-document.getElementById("message").textContent="Доступ разрешён";
-renderSettings();
-}else{
-document.getElementById("message").textContent="Неверный пароль";
-}
-}
-
-function renderSettings(){
-document.getElementById("rtp-settings").innerHTML=games.map((g,i)=>
-`<label>${g.name} (${g.provider})</label>
-<input type="number" min="1" max="99.99" step="0.01" id="rtp${i}" value="${g.rtp}">`
-).join("");
-}
-
-function saveSettings(){
-games.forEach((g,i)=>{
-let v=Number(document.getElementById("rtp"+i).value);
-if(v>=1&&v<=99.99)g.rtp=v;
-});
-localStorage.setItem("neonRTP",JSON.stringify(games.map(g=>g.rtp)));
-alert("Настройки сохранены");
-}
-
-function changeBalance(){
-let v=Number(document.getElementById("newbalance").value);
-if(v>=0&&Number.isFinite(v)){
-balance=v;
-document.getElementById("balance").textContent=balance;
-alert("Баланс изменён");
-}
-}
-
-let saved=JSON.parse(localStorage.getItem("neonRTP")||"null");
-if(saved&&saved.length===games.length){
-games.forEach((g,i)=>g.rtp=saved[i]);
-}
-render();
+let balance=Number(localStorage.getItem("neonBalance")||10000),provider="Все",favorites=JSON.parse(localStorage.getItem("neonFav")||"[]"),currentGame=null,sound=true,rtp=Number(localStorage.getItem("neonRtp")||96),spinning=false;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("neonBalance",balance);$("balance").textContent=balance;$("settingsBalance").textContent=balance+" 🪙"}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
+function card(g){let f=favorites.includes(g.name);return `<article class="game"><div class="art" style="--glow:${g.glow}"><span class="tag">${g.provider}</span><button class="fav" onclick="toggleFav('${g.name}')">${f?"♥":"♡"}</button><span class="emoji">${g.emoji}</span></div><div class="game-info"><h3>${g.name}</h3><p>${g.desc}</p><button class="play" onclick="openGame('${g.name}')">ОТКРЫТЬ ДЕМО</button></div></article>`}
+function renderGames(){let q=$("search").value.toLowerCase();let list=games.filter(g=>(provider==="Все"||g.provider===provider)&&(g.name.toLowerCase().includes(q)||g.provider.toLowerCase().includes(q)));$("games").innerHTML=list.map(card).join("")}
+function setProvider(p,el){provider=p;document.querySelectorAll(".provider").forEach(x=>x.classList.toggle("active",x===el));$("filterLabel").textContent=p.toUpperCase();renderGames()}
+function toggleFav(n){favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];localStorage.setItem("neonFav",JSON.stringify(favorites));renderGames();renderFavorites()}
+function renderFavorites(){$("favorites").innerHTML=games.filter(g=>favorites.includes(g.name)).map(card).join("")||'<p style="color:#aaa">Пока нет избранных игр.</p>'}
+function showFavorites(){page("favoritesPage",document.querySelectorAll(".nav")[2]);renderFavorites()}
+function page(id,el){["home","bonus","favoritesPage","settings"].forEach(x=>$(x).classList.toggle("hidden",x!==id));document.querySelectorAll(".nav").forEach(x=>x.classList.remove("active"));if(el)el.classList.add("active");if(id==="favoritesPage")renderFavorites();if(id==="settings")save()}
+function openGame(name){currentGame=games.find(g=>g.name===name);$("modalTitle").textContent=name;$("modalProvider").textContent=currentGame.provider.toUpperCase()+" • ORIGINAL DEMO";$("result").textContent="Удачи в демоигре!";$("bet").value=10;$("modal").classList.add("show");drawReels(currentGame.symbols.slice(0,5))}
+function closeGame(){$("modal").classList.remove("show")}
+function drawReels(arr){$("reels").innerHTML=arr.map(s=>`<div class="reel">${s}</div>`).join("")}
+function spin(){if(spinning)return;let bet=Math.floor(Number($("bet").value));if(!Number.isFinite(bet)||bet<1||bet>500){$("result").textContent="Ставка должна быть от 1 до 500 монет.";return}if(balance<bet){$("result").textContent="Недостаточно виртуальных монет.";return}spinning=true;$("spinBtn").disabled=true;balance-=bet;save();let symbols=currentGame.symbols;let reels=$("reels").querySelectorAll(".reel");reels.forEach(r=>r.classList.add("spinning"));let result=Array.from({length:5},()=>symbols[Math.floor(Math.random()*symbols.length)]);setTimeout(()=>{drawReels(result);let counts={};result.forEach(x=>counts[x]=(counts[x]||0)+1);let max=Math.max(...Object.values(counts));let stars=result.every(x=>x==="⭐");let multiplier=stars?25:max>=5?15:max>=4?5:max>=3?2:0;let win=Math.floor(bet*multiplier);if(win){balance+=win;$("result").textContent=`ПОЗДРАВЛЯЕМ! +${win} 🪙 (x${multiplier})`}else{$("result").textContent="Комбинация не собрана. Попробуй ещё раз!"}save();spinning=false;$("spinBtn").disabled=false;if(sound&&navigator.vibrate)navigator.vibrate(35)},850)}
+function claimBonus(){let today=new Date().toDateString();if(localStorage.getItem("neonBonusDate")===today){toast("Бонус уже получен сегодня");return}balance+=250;localStorage.setItem("neonBonusDate",today);save();$("bonusBtn").textContent="БОНУС ПОЛУЧЕН ✓";toast("Начислено +250 виртуальных монет")}
+function toggleSound(){sound=!sound;$("soundBtn").textContent=sound?"Включены":"Выключены"}
+function resetBalance(){balance=10000;save();toast("Демобаланс сброшен")}
+function adminLogin(){if($("adminPin").value==="1234"){$("adminPanel").classList.remove("hidden");$("rtp").value=rtp;$("rtpLabel").textContent=rtp;toast("Панель администратора открыта")}else toast("Неверный PIN")}
+function adminLogout(){$("adminPanel").classList.add("hidden");$("adminPin").value=""}
+function saveRtp(){rtp=Number($("rtp").value);localStorage.setItem("neonRtp",rtp);toast("Демо-параметр сохранён")}
+save();renderGames();$("rtp").value=rtp;$("rtpLabel").textContent=rtp;if(localStorage.getItem("neonBonusDate")===new Date().toDateString())$("bonusBtn").textContent="БОНУС ПОЛУЧЕН ✓";
 </script>
 </body>
 </html>
